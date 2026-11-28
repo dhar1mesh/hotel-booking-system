@@ -83,9 +83,3 @@ Bookings start in `PENDING_PAYMENT` and hold inventory right away. A successful 
 | Create booking | `POST /api/v1/bookings` |
 | Pay for booking | `POST /api/v1/bookings/{bookingId}/payments` |
 | Cancel booking | `POST /api/v1/bookings/{bookingId}/cancel` |
-
-## What I'd add next
-
-- A background expiry job (TTL) to automatically release `PENDING_PAYMENT` holds that are abandoned without paying or cancelling.
-- Backing the repository and lock interfaces with PostgreSQL (`@Version` / row-level locks on per-date inventory) and Redis for multi-instance deployments.
-- Transactional outbox events for async notifications and refund reconciliation.
